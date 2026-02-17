@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digilife Server Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-area">
+            <h1>Digilife Server Monitor Dashboard</h1>
+            <span class="subtitle">Infrastructure Dashboard</span>
+        </div>
+        <div class="header-controls">
+            <span id="last-updated">Last Updated: -</span>
+            <button id="refresh-btn" class="btn btn-primary">Refresh Data</button>
+        </div>
+    </header>
+
+    <div class="system-bar" id="system-info">
+        <!-- System Info injected here -->
+        <div class="loading">Loading System Info...</div>
+    </div>
+
+    <main class="dashboard-grid">
+        <!-- Top Row: Metrics -->
+        <div class="metrics-row">
+            <!-- CPU Info -->
+            <section class="card cpu-card">
+                <div class="card-header">
+                    <h2>CPU Usage</h2>
+                </div>
+                <div class="card-body">
+                    <div class="metric-big">
+                        <span id="cpu-usage-val">0%</span>
+                        <span class="label">Total Load</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="cpu-bar" style="width: 0%"></div>
+                    </div>
+                    <div id="cpu-details" class="details-list"></div>
+                </div>
+            </section>
+
+            <!-- Memory Info -->
+            <section class="card memory-card">
+                <div class="card-header">
+                    <h2>Memory</h2>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <div class="metric-row">
+                            <span class="metric-name">Used</span>
+                            <span class="metric-value right" id="mem-used">0 MB</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="mem-bar" style="width: 0%"></div>
+                        </div>
+                        <div class="metric-row small">
+                            <span>Total: <span id="mem-total">0 MB</span></span>
+                            <span>Free: <span id="mem-free">0 MB</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Network Info -->
+            <section class="card network-card">
+                <div class="card-header">
+                    <h2>Network Stats</h2>
+                </div>
+                <div class="card-body" id="network-list">
+                    <!-- Dynamic Content -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Row 2: Disk Storage (Full Width) -->
+        <div class="disk-row">
+            <section class="card disk-card">
+                <div class="card-header">
+                    <h2>Disk Storage</h2>
+                </div>
+                <div class="card-body" id="disk-list">
+                    <!-- Dynamic Content -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Middle Row: Services & Processes -->
+        <div class="content-row">
+            <!-- Service Health -->
+            <section class="card service-card">
+                <div class="card-header">
+                    <h2>Service Health</h2>
+                </div>
+                <div class="card-body">
+                    <div id="service-list" class="service-grid">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process Info -->
+            <section class="card process-card">
+                <div class="card-header">
+                    <h2>Top Processes</h2>
+                </div>
+                <div class="card-body table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>User</th>
+                                <th>CMD</th>
+                                <th>CPU%</th>
+                                <th>MEM%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="process-list">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

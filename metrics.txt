@@ -1,0 +1,45 @@
+{
+  "system": {
+    "hostname": "server-01-telkomsel",
+    "os": "Ubuntu 22.04 LTS",
+    "kernel": "5.15.0-91-generic",
+    "uptime": "15 days, 4 hours, 23 minutes"
+  },
+  "cpu": {
+    "model": "Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz",
+    "cores": 8,
+    "usage_percent": 85.5,
+    "load_avg": [4.5, 3.2, 2.1]
+  },
+  "memory": {
+    "total_mb": 16384,
+    "used_mb": 13500,
+    "free_mb": 2884,
+    "cached_mb": 2100,
+    "swap_total_mb": 4096,
+    "swap_used_mb": 512
+  },
+  "disk": [
+    { "mount": "/", "total_gb": 100, "used_gb": 95, "free_gb": 5, "usage_percent": 95 },
+    { "mount": "/data", "total_gb": 500, "used_gb": 320, "free_gb": 180, "usage_percent": 64 }
+  ],
+  "network": [
+    { "interface": "eth0", "ip": "192.168.1.10", "rx_bytes": "16.2 GB", "tx_bytes": "7.5 GB" },
+    { "interface": "docker0", "ip": "172.17.0.1", "rx_bytes": "120 MB", "tx_bytes": "300 MB" }
+  ],
+  "services": [
+    { "name": "nginx", "status": "running", "uptime": "15d 4h" },
+    { "name": "mysql", "status": "running", "uptime": "15d 4h" },
+    { "name": "ssh", "status": "running", "uptime": "15d 4h" },
+    { "name": "docker", "status": "failed", "uptime": "-" },
+    { "name": "ufa-agent", "status": "running", "uptime": "2d 1h" }
+  ],
+  "processes": [
+    { "pid": 1234, "user": "root", "cpu": 45.2, "mem": 12.5, "command": "java -jar app.jar" },
+    { "pid": 456, "user": "www-data", "cpu": 5.1, "mem": 2.1, "command": "nginx: worker process" },
+    { "pid": 789, "user": "mysql", "cpu": 12.3, "mem": 18.5, "command": "mysqld" },
+    { "pid": 101, "user": "root", "cpu": 0.5, "mem": 0.1, "command": "sshd: /usr/sbin/sshd" },
+    { "pid": 112, "user": "telegraf", "cpu": 0.2, "mem": 0.3, "command": "/usr/bin/telegraf" }
+   ],
+   "timestamp": "2023-10-27T10:35:00Z"
+}
