@@ -17,6 +17,7 @@ A lightweight, real-time server monitoring dashboard built with vanilla HTML/CSS
 
 ```
 ├── server.py        # Python HTTP server with /api/refresh endpoint
+├── server.sh        # Bash-only metrics collection script (no Python needed)
 ├── index.html       # Dashboard layout
 ├── style.css        # Telkomsel-branded styling
 ├── script.js        # Client-side data fetching and rendering
@@ -29,6 +30,16 @@ A lightweight, real-time server monitoring dashboard built with vanilla HTML/CSS
 1. The Python server (`server.py`) serves the static frontend and exposes a `POST /api/refresh` endpoint
 2. When refreshed, the backend executes a bash script (`system_status.sh`) that collects system metrics and writes them to `metrics.txt` as JSON
 3. The frontend fetches `metrics.txt` and renders the data into the dashboard UI
+
+### Alternative: Bash-Only Metrics Collection
+
+`server.sh` provides a standalone bash script that collects the same system metrics without requiring Python. It outputs JSON to stdout, making it useful when Python is unavailable or when you want to pipe metrics directly:
+
+```bash
+bash server.sh > metrics.txt
+```
+
+This can replace the `system_status.sh` step — run it via cron or manually to generate `metrics.txt` for the frontend.
 
 ## Setup
 
